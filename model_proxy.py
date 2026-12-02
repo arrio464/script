@@ -562,6 +562,9 @@ def upstream_request_headers(request: Request, upstream: dict[str, Any], style: 
         "Content-Type": "application/json",
         "Accept-Encoding": request.headers.get("accept-encoding", "identity"),
     }
+    user_agent = request.headers.get("user-agent")
+    if user_agent is not None:
+        headers["User-Agent"] = user_agent
     if style == "anthropic":
         headers["x-api-key"] = upstream["api_key"]
         headers["anthropic-version"] = request.headers.get("anthropic-version", ANTHROPIC_DEFAULT_VERSION)
